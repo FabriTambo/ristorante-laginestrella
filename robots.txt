@@ -5,7 +5,6 @@ User-agent: *
 
 # Pagine indicizzabili
 Allow: /
-Allow: /privacy-policy
 
 # Pagine QR / uso interno — non indicizzare
 Disallow: /qr-welcome
