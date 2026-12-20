@@ -317,17 +317,18 @@
   --font-label:'Cinzel',Georgia,serif;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:78px;touch-action:manipulation}
+@media (max-width:899px){html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{font-family:var(--font-display);font-weight:500;font-size:1.18rem;line-height:1.6;color:var(--inchiostro);background:var(--avorio)}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--oro-c);text-underline-offset:3px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+a,button,summary{-webkit-tap-highlight-color:rgba(150,102,10,.15)}
 strong{font-weight:600}
 p,li,figcaption{text-wrap:pretty}
 h1,h2,h3{font-weight:600;line-height:1.12;color:var(--inchiostro)}
 h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--oro-c)}
-[id]{scroll-margin-top:78px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:300;background:var(--verde);color:var(--avorio);padding:.7rem 1rem;font-family:var(--font-label);font-weight:600;font-size:.8rem}
 .skip-link:focus{left:0}
@@ -378,7 +379,7 @@ section{padding:4rem 0}
 .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media (max-width:1079px){
   .hamburger{display:flex}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.3rem 1.25rem 1.2rem;background:var(--carta);border-bottom:1px solid var(--bordo);box-shadow:0 14px 28px rgba(44,26,8,.12);max-height:calc(100vh - 64px);overflow-y:auto}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.3rem 1.25rem 1.2rem;background:var(--carta);border-bottom:1px solid var(--bordo);box-shadow:0 14px 28px rgba(44,26,8,.12);max-height:calc(100vh - 64px);overflow-y:auto;overscroll-behavior:contain}
   .nav-links.aperto{display:flex}
   .nav-links li{border-bottom:1px solid var(--filetto)}
   .nav-links li:last-child{border-bottom:none;padding-top:1rem}
@@ -440,7 +441,7 @@ section{padding:4rem 0}
 .stat{padding:1.35rem .8rem;text-align:center;border-right:1px solid var(--filetto);border-bottom:1px solid var(--filetto)}
 .stat:nth-child(2n){border-right:none}
 .stat:nth-child(n+3){border-bottom:none}
-.stat strong{display:block;font-size:2.1rem;font-weight:600;line-height:1.1;color:var(--oro-c)}
+.stat strong{font-variant-numeric:tabular-nums;display:block;font-size:2.1rem;font-weight:600;line-height:1.1;color:var(--oro-c)}
 .stat span{display:block;margin-top:.35rem;font-family:var(--font-label);font-weight:600;font-size:.68rem;letter-spacing:.1em;line-height:1.45;text-transform:uppercase;color:var(--testo-2)}
 @media (min-width:760px){
   .stats{grid-template-columns:repeat(4,1fr)}
@@ -505,7 +506,7 @@ section{padding:4rem 0}
 .evento .info>p{color:var(--testo-2)}
 .evento .info>p.ev-data{color:var(--inchiostro)}
 .prezzo-evento{display:flex;align-items:center;gap:.9rem;margin:1.2rem 0 1.3rem;padding:.9rem 0;border-top:1px solid var(--filetto);border-bottom:1px solid var(--filetto)}
-.prezzo-evento strong{font-size:2.4rem;line-height:1;color:var(--oro-c)}
+.prezzo-evento strong{font-variant-numeric:tabular-nums;font-size:2.4rem;line-height:1;color:var(--oro-c)}
 .prezzo-evento span{font-size:1.06rem;line-height:1.35;color:var(--testo-2)}
 .evento .cta .btn{flex:1 1 190px}
 @media (min-width:820px){.evento{grid-template-columns:.9fr 1.1fr;align-items:stretch}.evento .info{padding:2.2rem 2.2rem;align-self:center}}
@@ -568,7 +569,7 @@ section{padding:4rem 0}
 .gift-mock .dal{margin-top:1rem;font-family:var(--font-label);font-weight:600;font-size:.68rem;letter-spacing:.2em;color:var(--ginestra)}
 .tagli{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.5rem 0 1rem}
 .taglio{background:var(--carta);border:1px solid var(--bordo);border-radius:8px;padding:.9rem .4rem;text-align:center}
-.taglio strong{display:block;font-size:1.75rem;line-height:1.1;color:var(--oro-c)}
+.taglio strong{font-variant-numeric:tabular-nums;display:block;font-size:1.75rem;line-height:1.1;color:var(--oro-c)}
 .taglio span{font-family:var(--font-label);font-weight:600;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--testo-2)}
 .gift-nota{margin-top:1rem;font-size:1.04rem;color:var(--testo-2)}
 
@@ -595,7 +596,7 @@ section{padding:4rem 0}
 /* ── Orari e contatti ─────────────────────────────────── */
 .orari-grid{display:grid;grid-template-columns:1fr;gap:2.4rem;align-items:start}
 @media (min-width:860px){.orari-grid{grid-template-columns:1fr 1.15fr;gap:3.5rem}}
-.orari-tab{width:100%;border-collapse:collapse;margin:1.1rem 0 1.8rem;font-size:1.2rem}
+.orari-tab{width:100%;border-collapse:collapse;margin:1.1rem 0 1.8rem;font-size:1.2rem;font-variant-numeric:tabular-nums}
 .orari-tab th,.orari-tab td{padding:.75rem .5rem;border-bottom:1px solid var(--filetto);vertical-align:top}
 .orari-tab th{text-align:left;font-weight:600}
 .orari-tab td{text-align:right;font-weight:500;line-height:1.4}
@@ -691,7 +692,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
      Copiare, togliere il commento e mettere in data-scadenza
      l'ultimo giorno in cui mostrarlo: il giorno dopo sparisce.
 <div class="banner-avviso" data-scadenza="AAAA-MM-GG">
-  <p>✦ Chiusi per ferie da lunedì X a lunedì Y · Riapertura martedì Z ✦</p>
+  <p><span aria-hidden="true">✦</span> Chiusi per ferie da lunedì X a lunedì Y · Riapertura martedì Z <span aria-hidden="true">✦</span></p>
 </div>
      ════════════════════════════════════════════════════ -->
 
@@ -700,7 +701,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <!-- ── Hero ───────────────────────────────────────────── -->
 <div class="hero">
   <div class="hero-foto">
-    <img src="/images/hero.jpeg" alt="Ristorante La Ginestrella - Cella di Varzi, Oltrepò Pavese" width="1200" height="800" fetchpriority="high">
+    <img src="/images/hero.jpeg" alt="Ristorante La Ginestrella - Cella di Varzi, Oltrepò Pavese" width="1086" height="1448" fetchpriority="high">
   </div>
   <div class="hero-testo">
     <h1>
@@ -760,9 +761,9 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
         <h2 class="section-title">Una cucina che racconta <em>il territorio</em></h2>
         <p>Nel cuore dell'Oltrepò Pavese, tra le colline di Varzi e la Valle Staffora, La Ginestrella è molto più di un ristorante: è un luogo dove la cucina di una volta rivive ogni giorno, con ingredienti del territorio e ricette tramandate di generazione in generazione.</p>
         <p>Vi accoglieremo in un'atmosfera calda e riservata, dove il piacere della tavola torna al centro e ogni piatto è un racconto di questa terra straordinaria — a soli 45 minuti da Pavia.</p>
-        <p class="nota-label">✦ Cucina tipica lombarda · Salame di Varzi di produzione propria</p>
+        <p class="nota-label"><span aria-hidden="true">✦</span> Cucina tipica lombarda · Salame di Varzi di produzione propria</p>
       </div>
-      <img src="/images/mimosa.jpeg" alt="Tavolo apparecchiato con mimosa nella sala del Ristorante La Ginestrella – Varzi, Oltrepò Pavese" loading="lazy" width="900" height="675">
+      <img src="/images/mimosa.jpeg" alt="Tavolo apparecchiato con mimosa nella sala del Ristorante La Ginestrella – Varzi, Oltrepò Pavese" loading="lazy" width="1061" height="1620">
     </div>
 
     <div class="formula-box">
@@ -1072,21 +1073,21 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 
     <div class="salame-foto">
       <figure>
-        <img src="/images/SalameVarziStagionatura.jpeg" alt="Salame di Varzi in stagionatura nella cantina del Ristorante La Ginestrella, Varzi" loading="lazy" width="800" height="600">
+        <img src="/images/SalameVarziStagionatura.jpeg" alt="Salame di Varzi in stagionatura nella cantina del Ristorante La Ginestrella, Varzi" loading="lazy" width="1000" height="750">
         <figcaption>
           <h3>La Nostra Cantina</h3>
           <p>Il tempo lavora per voi: ogni salame riposa in cantina e matura nei tempi giusti, finché non è pronto per la tavola.</p>
         </figcaption>
       </figure>
       <figure>
-        <img src="/images/Salame.jpeg" alt="Salame di Varzi stagionato appeso con vista sulle colline dell'Oltrepò Pavese, Ristorante La Ginestrella" loading="lazy" width="800" height="600">
+        <img src="/images/Salame.jpeg" alt="Salame di Varzi stagionato appeso con vista sulle colline dell'Oltrepò Pavese, Ristorante La Ginestrella" loading="lazy" width="1000" height="750">
         <figcaption>
           <h3>Aria e Colline</h3>
           <p>La stagionatura avviene con l'aria pulita dell'Oltrepò Pavese, a oltre 650 metri di altitudine. È il territorio stesso a fare la differenza.</p>
         </figcaption>
       </figure>
       <figure>
-        <img src="/images/SalamediVarzi.jpeg" alt="Fetta di Salame di Varzi tagliata a mano su tagliere – Ristorante La Ginestrella" loading="lazy" width="800" height="600">
+        <img src="/images/SalamediVarzi.jpeg" alt="Fetta di Salame di Varzi tagliata a mano su tagliere – Ristorante La Ginestrella" loading="lazy" width="1000" height="750">
         <figcaption>
           <h3>La Fetta Giusta</h3>
           <p>Colore rosso vivo, profumo intenso di spezie e quella grana grossolana che solo il vero Salame di Varzi sa dare. Tagliato a mano, al momento.</p>
@@ -1134,7 +1135,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
         <p>Nata come pensione-ristorante nel 1950, La Ginestrella ha attraversato oltre settant'anni di storia dell'Oltrepò Pavese senza mai tradire la propria essenza: accoglienza autentica, cucina vera e il salame di Varzi che è diventato il nostro simbolo.</p>
         <p>Più di settant'anni di passione familiare, custoditi e rinnovati di stagione in stagione, nel cuore dell'Appennino Pavese.</p>
       </div>
-      <img src="/images/anni70.jpeg" alt="Fotografia storica del Ristorante La Ginestrella negli anni '70 – Varzi, Oltrepò Pavese" loading="lazy" width="900" height="675">
+      <img src="/images/anni70.jpeg" alt="Fotografia storica del Ristorante La Ginestrella negli anni '70 – Varzi, Oltrepò Pavese" loading="lazy" width="1000" height="750">
     </div>
   </div>
 </section>
@@ -1168,15 +1169,15 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
     <h2 class="section-title">La Ginestrella <em>in immagini</em></h2>
     <div class="galleria">
       <figure>
-        <img src="/images/sala.jpeg" alt="Sala interna del Ristorante La Ginestrella a Varzi – ambiente caldo e accogliente" loading="lazy" width="800" height="600">
+        <img src="/images/sala.jpeg" alt="Sala interna del Ristorante La Ginestrella a Varzi – ambiente caldo e accogliente" loading="lazy" width="1126" height="2000">
         <figcaption>La sala del ristorante</figcaption>
       </figure>
       <figure>
-        <img src="/images/mimosa.jpeg" alt="Tavolo apparecchiato con mimosa al Ristorante La Ginestrella – Varzi" loading="lazy" width="800" height="600">
+        <img src="/images/mimosa.jpeg" alt="Tavolo apparecchiato con mimosa al Ristorante La Ginestrella – Varzi" loading="lazy" width="1061" height="1620">
         <figcaption>A tavola</figcaption>
       </figure>
       <figure>
-        <img src="/images/vistamonti.jpeg" alt="Vista panoramica sulle colline dell'Oltrepò Pavese da Varzi – Valle Staffora" loading="lazy" width="800" height="600">
+        <img src="/images/vistamonti.jpeg" alt="Vista panoramica sulle colline dell'Oltrepò Pavese da Varzi – Valle Staffora" loading="lazy" width="1152" height="2048">
         <figcaption>L'Oltrepò Pavese</figcaption>
       </figure>
     </div>
@@ -1279,7 +1280,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       </details>
       <details class="faq-item">
         <summary>È necessario prenotare?</summary>
-        <p class="risposta">La prenotazione è consigliata. Puoi prenotare online in un minuto dal pulsante «Prenota», chiamare lo 0383 52150 oppure scrivere su WhatsApp al 351 8640002. Consigliamo qualche giorno di anticipo, soprattutto per il sabato sera e la domenica.</p>
+        <p class="risposta">La prenotazione è consigliata. Puoi prenotare online in un minuto dal pulsante «Prenota», chiamare lo 0383&nbsp;52150 oppure scrivere su WhatsApp al 351&nbsp;8640002. Consigliamo qualche giorno di anticipo, soprattutto per il sabato sera e la domenica.</p>
       </details>
       <details class="faq-item">
         <summary>Il ristorante è adatto a intolleranze alimentari?</summary>
@@ -1303,7 +1304,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       </details>
       <details class="faq-item">
         <summary>Organizzate pranzi e cene per gruppi e aziende?</summary>
-        <p class="risposta">Sì. Per gruppi, compleanni e pranzi o cene aziendali prepariamo il menù fisso con vini in abbinamento, acqua e caffè compresi, e possiamo personalizzarlo. Scriveteci su WhatsApp al 351 8640002 o chiamate lo 0383 52150 per date e disponibilità.</p>
+        <p class="risposta">Sì. Per gruppi, compleanni e pranzi o cene aziendali prepariamo il menù fisso con vini in abbinamento, acqua e caffè compresi, e possiamo personalizzarlo. Scriveteci su WhatsApp al 351&nbsp;8640002 o chiamate lo 0383&nbsp;52150 per date e disponibilità.</p>
       </details>
       <details class="faq-item">
         <summary>I vini sono davvero inclusi nel prezzo?</summary>
@@ -1311,7 +1312,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       </details>
       <details class="faq-item">
         <summary>Come funziona la Gift Card?</summary>
-        <p class="risposta">Le gift card vengono inviate in formato digitale via WhatsApp o e-mail entro 24 ore dalla conferma del pagamento. Sono valide 12 mesi dall'acquisto, per il numero di persone indicato, e utilizzabili in qualsiasi giorno di apertura del ristorante, previa prenotazione. Si possono richiedere anche da 45€ a persona, valide anche per i menù da 45€ della domenica e degli eventi; con la gift card da 40€, per i menù da 45€ si paga solo la differenza. Il Cenone di Capodanno non è compreso. Per acquistarne una scrivici su WhatsApp al 351 8640002.</p>
+        <p class="risposta">Le gift card vengono inviate in formato digitale via WhatsApp o e-mail entro 24 ore dalla conferma del pagamento. Sono valide 12 mesi dall'acquisto, per il numero di persone indicato, e utilizzabili in qualsiasi giorno di apertura del ristorante, previa prenotazione. Si possono richiedere anche da 45€ a persona, valide anche per i menù da 45€ della domenica e degli eventi; con la gift card da 40€, per i menù da 45€ si paga solo la differenza. Il Cenone di Capodanno non è compreso. Per acquistarne una scrivici su WhatsApp al 351&nbsp;8640002.</p>
       </details>
       <details class="faq-item">
         <summary>Dove si trova il ristorante e come si raggiunge?</summary>
@@ -1338,13 +1339,13 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
             <tr data-giorni="0"><th scope="row">Domenica</th><td>12:30 – 14:00</td></tr>
           </tbody>
         </table>
-        <p class="nota-chiusura">✦ <strong>Sabato sera</strong> aperti solo su prenotazione.</p>
+        <p class="nota-chiusura"><span aria-hidden="true">✦</span> <strong>Sabato sera</strong> aperti solo su prenotazione.</p>
         <div class="nota-chiusura" data-scadenza="2027-01-01">
-          <p>✦ <strong>Feste:</strong> giovedì 24 dicembre <a href="#eventi">Pranzo della Vigilia</a> con menù di pesce; chiusi venerdì 25 dicembre (Natale) e venerdì 1° gennaio. Sabato 26 dicembre siamo aperti con il <a href="#eventi">Pranzo di Santo Stefano</a>, giovedì 31 dicembre con il <a href="#eventi">Cenone di Capodanno</a>.</p>
+          <p><span aria-hidden="true">✦</span> <strong>Feste:</strong> giovedì 24 dicembre <a href="#eventi">Pranzo della Vigilia</a> con menù di pesce; chiusi venerdì 25 dicembre (Natale) e venerdì 1° gennaio. Sabato 26 dicembre siamo aperti con il <a href="#eventi">Pranzo di Santo Stefano</a>, giovedì 31 dicembre con il <a href="#eventi">Cenone di Capodanno</a>.</p>
         </div>
         <!-- NOTA CHIUSURA (es. ferie) — copiare, togliere il commento, data-scadenza = ultimo giorno:
         <div class="nota-chiusura" data-scadenza="AAAA-MM-GG">
-          <p>✦ <strong>Chiusura per ferie:</strong> da lunedì X a lunedì Y compresi. Riapriamo martedì Z con i consueti orari.</p>
+          <p><span aria-hidden="true">✦</span> <strong>Chiusura per ferie:</strong> da lunedì X a lunedì Y compresi. Riapriamo martedì Z con i consueti orari.</p>
         </div>
         -->
         <div class="contatti-lista">
@@ -1471,6 +1472,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       fr.allowFullscreen = true;
       fr.referrerPolicy = 'no-referrer-when-downgrade';
       mappaPh.parentNode.replaceChild(fr, mappaPh);
+      fr.focus();
     });
   }
 })();
