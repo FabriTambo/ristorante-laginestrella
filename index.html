@@ -360,7 +360,7 @@
     {
       "@type": "Question",
       "name": "Dove si trova il ristorante e come si raggiunge?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Il ristorante si trova a Frazione Cella 32, Varzi (PV), nel cuore dell'Oltrepò Pavese. Dista circa 45 minuti da Pavia (SS35), 80 minuti da Milano e 30 minuti da Voghera (SS461). È disponibile parcheggio libero nelle vicinanze." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Il ristorante si trova a Frazione Cella 32, Varzi (PV), nel cuore dell'Oltrepò Pavese. Dista circa 45 minuti da Pavia (SS35), 80 minuti da Milano e 30 minuti da Voghera (SS461). Il parcheggio è davanti al ristorante e nei dintorni, con pochi posti." }
     }
   ]
 }
@@ -473,6 +473,8 @@ section{padding:4rem 0}
 .hero h1{font-size:clamp(2.35rem,9vw,3.7rem);line-height:1.04;letter-spacing:-.01em}
 .hero h1 .seo-line{text-wrap:balance;display:flex;align-items:center;gap:.6rem;font-family:var(--font-label);font-weight:600;font-size:clamp(.72rem,2.6vw,.82rem);letter-spacing:.14em;line-height:1.5;text-transform:uppercase;color:var(--oro-c);margin-bottom:.75rem}
 .hero h1 .seo-line::before{content:'';width:22px;height:1px;background:var(--oro);flex-shrink:0}
+.hero-formula{margin-top:1rem;padding:.7rem .95rem;border-left:4px solid var(--verde);border-radius:0 6px 6px 0;background:rgba(61,90,63,.08);font-size:1.14rem;line-height:1.45;color:var(--verde-s);font-variant-numeric:tabular-nums}
+.hero-formula strong{font-size:1.25rem;color:var(--inchiostro)}
 .hero .lead{font-size:1.28rem;line-height:1.55;margin:1rem 0 1.5rem;max-width:46ch}
 .hero .cta .btn{flex:1 1 210px}
 .hero-info{margin-top:1.1rem;font-size:1.06rem;line-height:1.55;color:var(--testo-2)}
@@ -555,7 +557,8 @@ section{padding:4rem 0}
 .sc-titolo{font-size:1.7rem;line-height:1.1}
 .sc-sub{margin-top:.3rem;font-size:1.08rem;line-height:1.4;color:var(--testo-2)}
 .sc-prezzo{flex-shrink:0;font-size:2.4rem;font-weight:600;line-height:1;color:var(--oro-c)}
-.settimana-card+.menu-card{margin-top:1rem}
+.menu-blocco~.menu-blocco{display:none}
+.settimana-card+.menu-blocco .menu-card{margin-top:1rem}
 .portata{padding:1.4rem 0 .2rem}
 .portata-head{display:flex;align-items:center;gap:.55rem;margin-bottom:.3rem}
 .portata-icon{font-size:1.05rem}
@@ -685,7 +688,7 @@ section{padding:4rem 0}
 .contatto strong{display:block;font-size:1.3rem;line-height:1.2}
 .contatto small{display:block;font-family:var(--font-label);font-weight:600;font-size:.64rem;letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:var(--testo-2)}
 .contatto-wa .ico{color:var(--wa)}
-.mappa{border:1px solid var(--bordo);border-radius:10px;overflow:hidden;background:var(--sabbia)}
+.mappa{border:1px solid var(--bordo);border-radius:10px;overflow:hidden;background:var(--carta)}
 .mappa iframe{display:block;width:100%;height:340px;border:0}
 @media (min-width:860px){.mappa iframe{height:480px}}
 .mappa-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;text-align:center;padding:2rem 1.4rem;height:340px}
@@ -782,7 +785,8 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       <span class="seo-line">Ristorante tipico a Varzi, Oltrepò Pavese</span>
       Sapori <em>autentici</em> dell'Oltrepò
     </h1>
-    <p class="lead">Salame di Varzi di nostra produzione, pasta fresca fatta a mano e l'ospitalità calda di una famiglia che custodisce le ricette di un tempo. <strong>Dal 1950.</strong></p>
+    <p class="hero-formula">Menù fisso, uguale per tutto il tavolo · vini, acqua e caffè inclusi<br><strong>20€</strong> a pranzo in settimana · <strong>40€</strong> il menù completo</p>
+    <p class="lead">Salame di Varzi di nostra produzione e la cucina di una famiglia che custodisce le ricette di un tempo. <strong>Dal 1950.</strong></p>
     <div class="cta">
       <a class="btn btn-verde" href="https://laginestrella.plateform.app/welcome"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg>Prenota online</a>
       <a class="btn btn-ghost" href="#menu"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>Scopri il menù</a>
@@ -868,49 +872,210 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
         <span class="sc-prezzo">20€</span>
       </div>
 
-      <!-- MENÙ DEL MOMENTO: aggiornare quando cambia.
-           Il dettaglio con gli allergeni è nel menù digitale (/allergeni/, che rimanda a bot-ginestrella.onrender.com). -->
-      <div class="menu-card">
-        <p class="mc-eye">Giovedì 24 Dicembre a pranzo · menù di pesce</p>
-        <h3 class="mc-titolo">Pranzo della <em>Vigilia</em></h3>
-        <div class="mc-info">
-          <span class="mc-prezzo">40€</span>
-          <span class="mc-sub">a persona<br>vini in abbinamento, acqua e caffè compresi</span>
+      <!-- ════════════════════════════════════════════════
+           MENÙ IN CODA — si cambia da solo.
+           Ogni .menu-blocco ha data-scadenza="AAAA-MM-GG" (ultimo giorno).
+           Si vede solo il PRIMO blocco non scaduto: metterli in ordine di data.
+           L'ultimo blocco (senza data) è la riserva quando la coda è vuota.
+           Allergeni nel menù digitale (/allergeni/).
+           ════════════════════════════════════════════════ -->
+      <div class="menu-blocco" data-scadenza="2026-12-24">
+        <div class="menu-card">
+          <p class="mc-eye">Giovedì 24 Dicembre a pranzo · menù di pesce</p>
+          <h3 class="mc-titolo">Pranzo della <em>Vigilia</em></h3>
+          <div class="mc-info">
+            <span class="mc-prezzo">40€</span>
+            <span class="mc-sub">a persona<br>vini in abbinamento, acqua e caffè compresi</span>
+          </div>
+          <p class="mc-nota">Locandina e prenotazione nella sezione <a href="#eventi">Eventi</a>.</p>
         </div>
-        <p class="mc-nota">Locandina e prenotazione nella sezione <a href="#eventi">Eventi</a>.</p>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🐟</span><h3>Gli Antipasti</h3></div>
+          <ul>
+            <li>Carpaccio di tonno agli agrumi con finocchio e pepe rosa</li>
+            <li>Cestino croccante con insalata russa di mare</li>
+            <li>Stoccafisso in insalata</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍝</span><h3>Il Primo</h3></div>
+          <ul>
+            <li>Busiate allo scoglio</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍋</span><h3>L'Intermezzo</h3></div>
+          <ul>
+            <li>Sorbetto al limone</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🐟</span><h3>I Secondi</h3></div>
+          <ul>
+            <li>Stoccafisso alla ligure</li>
+            <li>Baccalà pastellato</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍮</span><h3>Il Dolce</h3></div>
+          <ul>
+            <li>Panna cotta ai frutti di bosco e meringa</li>
+          </ul>
+        </div>
       </div>
-      <div class="portata">
-        <div class="portata-head"><span class="portata-icon" aria-hidden="true">🐟</span><h3>Gli Antipasti</h3></div>
-        <ul>
-          <li>Carpaccio di tonno agli agrumi con finocchio e pepe rosa</li>
-          <li>Cestino croccante con insalata russa di mare</li>
-          <li>Stoccafisso in insalata</li>
-        </ul>
+      <div class="menu-blocco" data-scadenza="2026-12-26">
+        <div class="menu-card">
+          <p class="mc-eye">Sabato 26 Dicembre a pranzo</p>
+          <h3 class="mc-titolo">Pranzo di <em>Santo Stefano</em></h3>
+          <div class="mc-info">
+            <span class="mc-prezzo">45€</span>
+            <span class="mc-sub">a persona<br>vini in abbinamento, acqua e caffè compresi</span>
+          </div>
+          <p class="mc-nota">Locandina e prenotazione nella sezione <a href="#eventi">Eventi</a>.</p>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🥩</span><h3>Gli Antipasti</h3></div>
+          <ul>
+            <li>Salame di Varzi di nostra produzione</li>
+            <li>Coppa Piacentina DOP</li>
+            <li>Tartare di Fassona tartufata</li>
+            <li>Cestino croccante con insalata russa</li>
+            <li>Sformatino di funghi porcini con Castelmagno fondente</li>
+            <li>Cotechino con mousse di lenticchie</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍝</span><h3>I Primi</h3></div>
+          <ul>
+            <li>Risotto alla Bonarda con fonduta al Parmigiano</li>
+            <li>Ravioli del plin al sugo di arrosto</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍧</span><h3>L'Intermezzo</h3></div>
+          <ul>
+            <li>Sorbetto al melograno</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍖</span><h3>Il Secondo</h3></div>
+          <ul>
+            <li>Guancia di manzo brasata al Buttafuoco con purè di patate</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍮</span><h3>Il Dolce</h3></div>
+          <ul>
+            <li>Meringata alle nocciole</li>
+          </ul>
+        </div>
       </div>
-      <div class="portata">
-        <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍝</span><h3>Il Primo</h3></div>
-        <ul>
-          <li>Busiate allo scoglio</li>
-        </ul>
+      <div class="menu-blocco" data-scadenza="2026-12-31">
+        <div class="menu-card">
+          <p class="mc-eye">Giovedì 31 Dicembre · cena ore 20:30</p>
+          <h3 class="mc-titolo">Cenone di <em>Capodanno</em></h3>
+          <div class="mc-info">
+            <span class="mc-prezzo">65€</span>
+            <span class="mc-sub">a persona<br>vini in abbinamento, acqua e caffè compresi</span>
+          </div>
+          <p class="mc-nota">Brindisi di mezzanotte e musica dal vivo. Prenotazione obbligatoria: dettagli in <a href="#eventi">Eventi</a>.</p>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🥩</span><h3>Gli Antipasti</h3></div>
+          <ul>
+            <li>Salame di Varzi di nostra produzione</li>
+            <li>Coppa Piacentina DOP</li>
+            <li>Pancetta stagionata all'aglio</li>
+            <li>Tartare di Fassona agli agrumi e lamelle di mandorle</li>
+            <li>Cestino croccante con l'insalata russa</li>
+            <li>Tortino di carciofi con fonduta delicata di Toma</li>
+            <li>Crostone caldo con brie, miele e noci</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍝</span><h3>I Primi</h3></div>
+          <ul>
+            <li>Risotto al Timorasso mantecato al Montebore e tartufo nero</li>
+            <li>Agnolotti piemontesi al sugo d'arrosto</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍧</span><h3>L'Intermezzo</h3></div>
+          <ul>
+            <li>Sorbetto all'ananas</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍖</span><h3>I Secondi</h3></div>
+          <ul>
+            <li>Arrosto di vitello al pepe rosa con patate al forno</li>
+            <li>Cotechino e lenticchie della tradizione</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍮</span><h3>Il Dolce</h3></div>
+          <ul>
+            <li>Semifreddo al torrone</li>
+          </ul>
+        </div>
       </div>
-      <div class="portata">
-        <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍋</span><h3>L'Intermezzo</h3></div>
-        <ul>
-          <li>Sorbetto al limone</li>
-        </ul>
+      <div class="menu-blocco" data-scadenza="2027-01-06">
+        <div class="menu-card">
+          <p class="mc-eye">Domenica 3 e Mercoledì 6 Gennaio a pranzo</p>
+          <h3 class="mc-titolo">Il nostro <em>Menù</em></h3>
+          <div class="mc-info">
+            <span class="mc-prezzo">40€</span>
+            <span class="mc-sub">a persona<br>vini in abbinamento, acqua e caffè compresi</span>
+          </div>
+          <p class="mc-nota">Locandina e prenotazione nella sezione <a href="#eventi">Eventi</a>.</p>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🥩</span><h3>Gli Antipasti</h3></div>
+          <ul>
+            <li>Salame di Varzi di nostra produzione</li>
+            <li>Coppa Piacentina DOP</li>
+            <li>Tartare di Fassona agrumata</li>
+            <li>Lingotto di ceci con stracchino, lardo e crumble alle nocciole</li>
+            <li>Sformatino di porri con crema delicata alle acciughe</li>
+            <li>Formaggio al cartoccio con miele e noci</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍝</span><h3>I Primi</h3></div>
+          <ul>
+            <li>Risotto ai carciofi e Gorgonzola</li>
+            <li>Agnolotti al sugo di arrosto</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍧</span><h3>L'Intermezzo</h3></div>
+          <ul>
+            <li>Sorbetto all'ananas</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍖</span><h3>Il Secondo</h3></div>
+          <ul>
+            <li>Punta di vitello arrosto con patate al forno</li>
+          </ul>
+        </div>
+        <div class="portata">
+          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍮</span><h3>Il Dolce</h3></div>
+          <ul>
+            <li>Millefoglie chantilly e caffè</li>
+          </ul>
+        </div>
       </div>
-      <div class="portata">
-        <div class="portata-head"><span class="portata-icon" aria-hidden="true">🐟</span><h3>I Secondi</h3></div>
-        <ul>
-          <li>Stoccafisso alla ligure</li>
-          <li>Baccalà pastellato</li>
-        </ul>
-      </div>
-      <div class="portata">
-        <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍮</span><h3>Il Dolce</h3></div>
-        <ul>
-          <li>Panna cotta ai frutti di bosco e meringa</li>
-        </ul>
+      <div class="menu-blocco">
+        <div class="menu-card">
+          <p class="mc-eye">Il menù cambia con le stagioni</p>
+          <h3 class="mc-titolo">Il nostro <em>Menù</em></h3>
+          <div class="mc-info">
+            <span class="mc-prezzo">40€</span>
+            <span class="mc-sub">a persona<br>vini in abbinamento, acqua e caffè compresi</span>
+          </div>
+          <p class="mc-nota">Salumi di nostra produzione e antipasti di stagione, due primi, sorbetto, secondo e dolce. Il menù del giorno è nel <a href="https://www.ristorantelaginestrella.it/allergeni/">menù digitale</a>, oppure chiedilo su <a href="https://wa.me/393518640002">WhatsApp</a>.</p>
+        </div>
       </div>
 
       <div class="menu-note">
@@ -1044,6 +1209,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       <h3>Nuovi eventi speciali <em>in arrivo</em></h3>
       <p>Iscriviti alle nostre novità via WhatsApp per essere il primo a sapere dei prossimi eventi speciali, degustazioni e appuntamenti a tema.</p>
       <a class="btn btn-wa" href="https://wa.me/393518640002?text=Ciao!%20Vorrei%20ricevere%20le%20novit%C3%A0%20e%20i%20prossimi%20eventi%20de%20La%20Ginestrella%20%F0%9F%8D%82"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Iscriviti alle novità</a>
+      <p style="margin:1rem auto 0;font-size:1rem">Si apre WhatsApp con un messaggio già scritto: nessun dato raccolto sul sito. Ti cancelli quando vuoi con un messaggio. <a href="https://www.ristorantelaginestrella.it/privacy-policy">Privacy Policy</a></p>
     </div>
   </div>
 </section>
@@ -1125,7 +1291,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 </section>
 
 <!-- ── Il Territorio ──────────────────────────────────── -->
-<section id="territorio" style="padding-top:0">
+<section id="territorio" class="sez-sabbia">
   <div class="wrap">
     <p class="eyebrow">Il Nostro Territorio</p>
     <h2 class="section-title">Nel cuore della <em>Valle Staffora</em></h2>
@@ -1140,18 +1306,10 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       </div>
       <div class="card">
         <h3>Dove siamo</h3>
-        <p>Il ristorante si trova a Frazione Cella 32, a pochi minuti dal centro di Varzi (PV). Siamo facilmente raggiungibili da Pavia (SS35), da Voghera (SS461) e dai comuni dell'Oltrepò Pavese come Montesegale, Cecima e Fortunago. Parcheggio disponibile.</p>
+        <p>Il ristorante si trova a Frazione Cella 32, a 10–15 minuti di macchina dal centro di Varzi (PV). Siamo facilmente raggiungibili da Pavia (SS35), da Voghera (SS461) e dai comuni dell'Oltrepò Pavese come Montesegale, Cecima e Fortunago. Parcheggio davanti al ristorante e nei dintorni, con pochi posti.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ── Galleria ───────────────────────────────────────── -->
-<section id="galleria" class="sez-sabbia">
-  <div class="wrap">
-    <p class="eyebrow">Atmosfera</p>
-    <h2 class="section-title">La Ginestrella <em>in immagini</em></h2>
-    <div class="galleria">
+    <div class="galleria" style="margin-top:2.4rem">
       <figure>
         <img src="/images/sala.jpeg" alt="Sala interna del Ristorante La Ginestrella a Varzi – ambiente caldo e accogliente" loading="lazy" width="1126" height="2000">
         <figcaption>La sala del ristorante</figcaption>
@@ -1227,33 +1385,8 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
-<!-- ── Novità su WhatsApp ─────────────────────────────── -->
-<section id="newsletter">
-  <div class="wrap">
-    <div class="news-grid">
-      <div>
-        <p class="eyebrow">Resta Aggiornato</p>
-        <h2 class="section-title">Novità & <em>Eventi</em></h2>
-        <p>Il menù della Ginestrella segue le stagioni. Iscriviti per ricevere su WhatsApp il nuovo menù, i prossimi eventi speciali e gli appuntamenti a tema prima di chiunque altro.</p>
-        <ul class="news-lista">
-          <li>Il nuovo menù, appena esce</li>
-          <li>Anteprima esclusiva degli eventi speciali</li>
-          <li>Disponibilità last-minute con priorità</li>
-          <li>Nessuno spam — solo ciò che conta davvero</li>
-        </ul>
-      </div>
-      <div class="news-box">
-        <h3>Iscriviti in 10 secondi</h3>
-        <p>Nessun modulo da compilare. Tocca il pulsante, invia il messaggio su WhatsApp e sei dentro. Puoi cancellarti in qualsiasi momento con un semplice messaggio.</p>
-        <a class="btn btn-wa" href="https://wa.me/393518640002?text=Ciao!%20Vorrei%20iscrivermi%20alle%20novit%C3%A0%20de%20La%20Ginestrella%3A%20men%C3%B9%20settimanale%20ed%20eventi%20speciali%20%F0%9F%8D%82"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Iscriviti su WhatsApp</a>
-        <p class="news-privacy">Toccando il pulsante si apre WhatsApp con un messaggio precompilato. Zero dati raccolti sul sito. <a href="https://www.ristorantelaginestrella.it/privacy-policy">Privacy Policy</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ── FAQ (stesso testo del JSON-LD in alto) ─────────── -->
-<section id="faq" class="sez-sabbia">
+<section id="faq">
   <div class="wrap">
     <p class="eyebrow">Domande Frequenti</p>
     <h2 class="section-title">Tutto quello che <em>vuoi sapere</em></h2>
@@ -1300,14 +1433,14 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       </details>
       <details class="faq-item">
         <summary>Dove si trova il ristorante e come si raggiunge?</summary>
-        <p class="risposta">Il ristorante si trova a Frazione Cella 32, Varzi (PV), nel cuore dell'Oltrepò Pavese. Dista circa 45 minuti da Pavia (SS35), 80 minuti da Milano e 30 minuti da Voghera (SS461). È disponibile parcheggio libero nelle vicinanze.</p>
+        <p class="risposta">Il ristorante si trova a Frazione Cella 32, Varzi (PV), nel cuore dell'Oltrepò Pavese. Dista circa 45 minuti da Pavia (SS35), 80 minuti da Milano e 30 minuti da Voghera (SS461). Il parcheggio è davanti al ristorante e nei dintorni, con pochi posti.</p>
       </details>
     </div>
   </div>
 </section>
 
 <!-- ── Orari & Contatti ───────────────────────────────── -->
-<section id="orari">
+<section id="orari" class="sez-sabbia">
   <div class="wrap">
     <div class="orari-grid">
       <div>
@@ -1376,7 +1509,6 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
           <li><a href="#eventi">Eventi</a></li>
           <li><a href="#salame">Il Salame</a></li>
           <li><a href="#gift">Gift Card</a></li>
-          <li><a href="#newsletter">Novità su WhatsApp</a></li>
           <li><a href="#recensioni">Recensioni</a></li>
           <li><a href="#orari">Orari e Contatti</a></li>
         </ul>
