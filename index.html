@@ -355,7 +355,7 @@
     {
       "@type": "Question",
       "name": "Come funziona la Gift Card?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Le gift card vengono inviate in formato digitale via WhatsApp o e-mail entro 24 ore dalla conferma del pagamento. Sono valide 12 mesi dall'acquisto, per il numero di persone indicato, e utilizzabili in qualsiasi giorno di apertura del ristorante, previa prenotazione. Si possono richiedere anche da 45€ a persona, valide anche per i menù da 45€ della domenica e degli eventi; con la gift card da 40€, per i menù da 45€ si paga solo la differenza. Il Cenone di Capodanno non è compreso. Per acquistarne una scrivici su WhatsApp al 351 8640002." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Le gift card vengono inviate in formato digitale via WhatsApp o e-mail entro 24 ore dalla conferma del pagamento. Sono valide 12 mesi dall'acquisto, per il numero di persone indicato, e utilizzabili in qualsiasi giorno di apertura del ristorante, previa prenotazione. Si possono richiedere anche da 45€ a persona, valide anche per i menù da 45€ della domenica e degli eventi; con la gift card da 40€, per i menù da 45€ si paga solo la differenza. Il Cenone di Capodanno non è compreso. Si acquistano online dalla sezione Gift Card del sito, pagando con carta, oppure su WhatsApp al 351 8640002. Entro 14 giorni dall'acquisto, se non utilizzate, si possono restituire con rimborso completo." }
     },
     {
       "@type": "Question",
@@ -644,8 +644,12 @@ section{padding:4rem 0}
 .gift-mock .desc{margin:.9rem 0 .5rem;font-size:1.14rem;font-style:italic;color:var(--su-verde)}
 .gift-mock .condizioni{font-size:1rem;color:var(--su-verde)}
 .gift-mock .dal{margin-top:1rem;font-family:var(--font-label);font-weight:600;font-size:.68rem;letter-spacing:.2em;color:var(--ginestra)}
-.tagli{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.5rem 0 1rem}
-.taglio{background:var(--carta);border:1px solid var(--bordo);border-radius:8px;padding:.9rem .4rem;text-align:center}
+.tagli-tit{margin-top:1.3rem;font-weight:600}
+.tagli{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:.8rem 0 1rem}
+@media (min-width:600px){.tagli{grid-template-columns:repeat(4,1fr)}}
+.taglio{display:flex;flex-direction:column;align-items:center;gap:.15rem;background:var(--carta);border:1px solid var(--bordo);border-radius:8px;padding:.9rem .4rem .8rem;text-align:center;text-decoration:none;color:var(--inchiostro);transition:border-color .2s,transform .2s}
+.taglio:hover{border-color:var(--oro);transform:translateY(-1px)}
+.taglio b{margin-top:.45rem;padding:.35rem .8rem;border-radius:5px;background:var(--verde);color:var(--avorio);font-family:var(--font-label);font-weight:600;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
 .taglio strong{font-variant-numeric:tabular-nums;display:block;font-size:1.75rem;line-height:1.1;color:var(--oro-c)}
 .taglio span{font-family:var(--font-label);font-weight:600;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--testo-2)}
 .gift-nota{margin-top:1rem;font-size:1.04rem;color:var(--testo-2)}
@@ -1370,16 +1374,18 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
         <p class="eyebrow">Regala un'Esperienza</p>
         <h2 class="section-title">Gift Card <em>La Ginestrella</em></h2>
         <p>Regala una serata indimenticabile nell'Oltrepò Pavese. La gift card La Ginestrella è il dono perfetto per chi ama la cucina autentica, il buon vino e le esperienze vere — perfetta per amici, coppie, colleghi o occasioni speciali.</p>
+        <p class="tagli-tit">Scegli il taglio e paga online con carta:</p>
         <div class="tagli">
-          <div class="taglio"><strong>40€</strong><span>1 Persona</span></div>
-          <div class="taglio"><strong>80€</strong><span>2 Persone</span></div>
-          <div class="taglio"><strong>160€</strong><span>4 Persone</span></div>
+          <a class="taglio" href="https://bot-ginestrella.onrender.com/giftcard/acquista?taglio=40" rel="nofollow"><strong>40€</strong><span>1 Persona</span><b>Acquista</b></a>
+          <a class="taglio" href="https://bot-ginestrella.onrender.com/giftcard/acquista?taglio=80" rel="nofollow"><strong>80€</strong><span>2 Persone</span><b>Acquista</b></a>
+          <a class="taglio" href="https://bot-ginestrella.onrender.com/giftcard/acquista?taglio=160" rel="nofollow"><strong>160€</strong><span>4 Persone</span><b>Acquista</b></a>
+          <a class="taglio" href="https://bot-ginestrella.onrender.com/giftcard/acquista?taglio=45" rel="nofollow"><strong>45€</strong><span>1 Persona · menù da 45€</span><b>Acquista</b></a>
         </div>
         <p>Ogni valore include il menù completo con vini per il numero di persone indicato. Disponibile anche <strong>da 45€ a persona</strong>, valida anche per i menù da 45€ della domenica e degli eventi senza differenze da pagare; con quella da 40€, per i menù da 45€ si paga solo la differenza. Il Cenone di Capodanno non è compreso.</p>
         <div class="cta" style="margin-top:1.3rem">
-          <a class="btn btn-wa" href="https://wa.me/393518640002?text=Ciao!%20Vorrei%20acquistare%20una%20Gift%20Card%20La%20Ginestrella.%20Sono%20interessato%20al%20valore%20di%20%E2%82%AC"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Richiedi su WhatsApp</a>
+          <a class="btn btn-ghost" href="https://wa.me/393518640002?text=Ciao!%20Vorrei%20acquistare%20una%20Gift%20Card%20La%20Ginestrella.%20Sono%20interessato%20al%20valore%20di%20%E2%82%AC"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Altri importi su WhatsApp</a>
         </div>
-        <p class="gift-nota">La gift card viene inviata in formato digitale via WhatsApp o e-mail entro 24 ore dalla conferma del pagamento. Valida 12 mesi dall'acquisto, utilizzabile previa prenotazione.</p>
+        <p class="gift-nota">Pagamento sicuro con Nexi: i dati della carta non passano da noi. La gift card arriva in formato digitale via e-mail (o WhatsApp) entro 24 ore dal pagamento. Valida 12 mesi, utilizzabile previa prenotazione. Recesso entro 14 giorni se non utilizzata. <a href="https://www.ristorantelaginestrella.it/gift-card-condizioni/">Condizioni di vendita</a></p>
       </div>
     </div>
   </div>
@@ -1429,7 +1435,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       </details>
       <details class="faq-item">
         <summary>Come funziona la Gift Card?</summary>
-        <p class="risposta">Le gift card vengono inviate in formato digitale via WhatsApp o e-mail entro 24 ore dalla conferma del pagamento. Sono valide 12 mesi dall'acquisto, per il numero di persone indicato, e utilizzabili in qualsiasi giorno di apertura del ristorante, previa prenotazione. Si possono richiedere anche da 45€ a persona, valide anche per i menù da 45€ della domenica e degli eventi; con la gift card da 40€, per i menù da 45€ si paga solo la differenza. Il Cenone di Capodanno non è compreso. Per acquistarne una scrivici su WhatsApp al 351&nbsp;8640002.</p>
+        <p class="risposta">Le gift card vengono inviate in formato digitale via WhatsApp o e-mail entro 24 ore dalla conferma del pagamento. Sono valide 12 mesi dall'acquisto, per il numero di persone indicato, e utilizzabili in qualsiasi giorno di apertura del ristorante, previa prenotazione. Si possono richiedere anche da 45€ a persona, valide anche per i menù da 45€ della domenica e degli eventi; con la gift card da 40€, per i menù da 45€ si paga solo la differenza. Il Cenone di Capodanno non è compreso. Si acquistano online dalla sezione Gift Card del sito, pagando con carta, oppure su WhatsApp al 351&nbsp;8640002. Entro 14 giorni dall'acquisto, se non utilizzate, si possono restituire con rimborso completo. <a href="https://www.ristorantelaginestrella.it/gift-card-condizioni/">Condizioni di vendita</a>.</p>
       </details>
       <details class="faq-item">
         <summary>Dove si trova il ristorante e come si raggiunge?</summary>
@@ -1522,6 +1528,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
           <li><a href="https://maps.google.com/?q=Ristorante+La+Ginestrella+Frazione+Cella+32+Varzi+PV">Fraz. Cella 32, Varzi</a></li>
           <li><a href="https://laginestrella.plateform.app/welcome">Prenota online</a></li>
           <li><a href="https://www.ristorantelaginestrella.it/allergeni/">Menù digitale e allergeni</a></li>
+          <li><a href="https://www.ristorantelaginestrella.it/gift-card-condizioni/">Condizioni gift card</a></li>
           <li><a href="https://www.ristorantelaginestrella.it/privacy-policy">Privacy Policy</a></li>
         </ul>
       </div>
