@@ -54,7 +54,11 @@
   "telephone": "+39038352150",
   "email": "info@ristorantelaginestrella.it",
   "priceRange": "€€",
-  "servesCuisine": ["Cucina lombarda", "Cucina dell'Oltrepò Pavese", "Cucina tipica italiana"],
+  "servesCuisine": [
+    "Cucina lombarda",
+    "Cucina dell'Oltrepò Pavese",
+    "Cucina tipica italiana"
+  ],
   "foundingDate": "1950",
   "acceptsReservations": "https://laginestrella.plateform.app/welcome",
   "hasMenu": "https://www.ristorantelaginestrella.it/allergeni/",
@@ -68,7 +72,7 @@
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 44.7760,
+    "latitude": 44.776,
     "longitude": 9.1816
   },
   "hasMap": "https://maps.google.com/?cid=17999096991853116028",
@@ -77,12 +81,35 @@
     "https://www.instagram.com/ristorantelaginestrella/"
   ],
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "12:00", "closes": "14:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "12:30", "closes": "14:00" }
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "12:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "12:30",
+      "closes": "14:00"
+    }
   ],
   "specialOpeningHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-25", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00" },
-    { "@type": "OpeningHoursSpecification", "validFrom": "2027-01-01", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00" }
+    {
+      "@type": "OpeningHoursSpecification",
+      "validFrom": "2027-01-01",
+      "validThrough": "2027-01-01",
+      "opens": "00:00",
+      "closes": "00:00"
+    }
   ]
 }
 </script>
@@ -97,86 +124,6 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "FoodEvent",
-      "name": "Pranzo della Vigilia",
-      "startDate": "2026-12-24T12:30:00+01:00",
-      "endDate": "2026-12-24T15:00:00+01:00",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "description": "Pranzo della Vigilia con menù di pesce: carpaccio di tonno agli agrumi, insalata russa di mare, stoccafisso in insalata, busiate allo scoglio, stoccafisso alla ligure, baccalà pastellato e panna cotta ai frutti di bosco. Vini in abbinamento, acqua e caffè inclusi.",
-      "image": "https://www.ristorantelaginestrella.it/images/pranzo-vigilia-2026.jpg",
-      "location": {
-        "@type": "Restaurant",
-        "name": "Ristorante La Ginestrella",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Frazione Cella, 32",
-          "addressLocality": "Varzi",
-          "addressRegion": "PV",
-          "postalCode": "27057",
-          "addressCountry": "IT"
-        }
-      },
-      "organizer": {
-        "@type": "Organization",
-        "name": "Ristorante La Ginestrella",
-        "url": "https://www.ristorantelaginestrella.it/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Ristorante La Ginestrella",
-        "url": "https://www.ristorantelaginestrella.it/"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "40",
-        "priceCurrency": "EUR",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.ristorantelaginestrella.it/#eventi",
-        "validFrom": "2026-12-11"
-      }
-    },
-    {
-      "@type": "FoodEvent",
-      "name": "Pranzo di Santo Stefano",
-      "startDate": "2026-12-26T12:30:00+01:00",
-      "endDate": "2026-12-26T15:00:00+01:00",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "description": "Pranzo di Santo Stefano: salumi e antipasti della tradizione, risotto alla Bonarda, ravioli del plin, guancia di manzo brasata al Buttafuoco e meringata alle nocciole. Vini in abbinamento, acqua e caffè inclusi.",
-      "image": "https://www.ristorantelaginestrella.it/images/santo-stefano-2026-v2.jpg",
-      "location": {
-        "@type": "Restaurant",
-        "name": "Ristorante La Ginestrella",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Frazione Cella, 32",
-          "addressLocality": "Varzi",
-          "addressRegion": "PV",
-          "postalCode": "27057",
-          "addressCountry": "IT"
-        }
-      },
-      "organizer": {
-        "@type": "Organization",
-        "name": "Ristorante La Ginestrella",
-        "url": "https://www.ristorantelaginestrella.it/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Ristorante La Ginestrella",
-        "url": "https://www.ristorantelaginestrella.it/"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "45",
-        "priceCurrency": "EUR",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.ristorantelaginestrella.it/#eventi",
-        "validFrom": "2026-11-13"
-      }
-    },
     {
       "@type": "FoodEvent",
       "name": "Cenone di Capodanno",
@@ -884,59 +831,15 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
            L'ultimo blocco (senza data) è la riserva quando la coda è vuota.
            Allergeni nel menù digitale (/allergeni/).
            ════════════════════════════════════════════════ -->
-      <div class="menu-blocco" data-scadenza="2026-12-24">
+      <div class="menu-blocco" data-scadenza="2026-12-27">
         <div class="menu-card">
-          <p class="mc-eye">Giovedì 24 Dicembre a pranzo · menù di pesce</p>
-          <h3 class="mc-titolo">Pranzo della <em>Vigilia</em></h3>
+          <p class="mc-eye">Domenica 27 Dicembre a pranzo</p>
+          <h3 class="mc-titolo">Il nostro <em>Menù</em></h3>
           <div class="mc-info">
             <span class="mc-prezzo">40€</span>
             <span class="mc-sub">a persona<br>vini in abbinamento, acqua e caffè compresi</span>
           </div>
-          <p class="mc-nota">Locandina e prenotazione nella sezione <a href="#eventi">Eventi</a>.</p>
-        </div>
-        <div class="portata">
-          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🐟</span><h3>Gli Antipasti</h3></div>
-          <ul>
-            <li>Carpaccio di tonno agli agrumi con finocchio e pepe rosa</li>
-            <li>Cestino croccante con insalata russa di mare</li>
-            <li>Stoccafisso in insalata</li>
-          </ul>
-        </div>
-        <div class="portata">
-          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍝</span><h3>Il Primo</h3></div>
-          <ul>
-            <li>Busiate allo scoglio</li>
-          </ul>
-        </div>
-        <div class="portata">
-          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍋</span><h3>L'Intermezzo</h3></div>
-          <ul>
-            <li>Sorbetto al limone</li>
-          </ul>
-        </div>
-        <div class="portata">
-          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🐟</span><h3>I Secondi</h3></div>
-          <ul>
-            <li>Stoccafisso alla ligure</li>
-            <li>Baccalà pastellato</li>
-          </ul>
-        </div>
-        <div class="portata">
-          <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍮</span><h3>Il Dolce</h3></div>
-          <ul>
-            <li>Panna cotta ai frutti di bosco e meringa</li>
-          </ul>
-        </div>
-      </div>
-      <div class="menu-blocco" data-scadenza="2026-12-26">
-        <div class="menu-card">
-          <p class="mc-eye">Sabato 26 Dicembre a pranzo</p>
-          <h3 class="mc-titolo">Pranzo di <em>Santo Stefano</em></h3>
-          <div class="mc-info">
-            <span class="mc-prezzo">45€</span>
-            <span class="mc-sub">a persona<br>vini in abbinamento, acqua e caffè compresi</span>
-          </div>
-          <p class="mc-nota">Locandina e prenotazione nella sezione <a href="#eventi">Eventi</a>.</p>
+          <p class="mc-nota">Prenotazione su WhatsApp al 351&nbsp;8640002.</p>
         </div>
         <div class="portata">
           <div class="portata-head"><span class="portata-icon" aria-hidden="true">🥩</span><h3>Gli Antipasti</h3></div>
@@ -945,7 +848,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
             <li>Coppa Piacentina DOP</li>
             <li>Tartare di Fassona tartufata</li>
             <li>Cestino croccante con insalata russa</li>
-            <li>Sformatino di funghi porcini con Castelmagno fondente</li>
+            <li>Flan di funghi con fonduta al Castelmagno</li>
             <li>Cotechino con mousse di lenticchie</li>
           </ul>
         </div>
@@ -953,13 +856,13 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
           <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍝</span><h3>I Primi</h3></div>
           <ul>
             <li>Risotto alla Bonarda con fonduta al Parmigiano</li>
-            <li>Ravioli del plin al sugo di arrosto</li>
+            <li>Ravioli al brasato</li>
           </ul>
         </div>
         <div class="portata">
           <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍧</span><h3>L'Intermezzo</h3></div>
           <ul>
-            <li>Sorbetto al melograno</li>
+            <li>Sorbetto al limone</li>
           </ul>
         </div>
         <div class="portata">
@@ -971,7 +874,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
         <div class="portata">
           <div class="portata-head"><span class="portata-icon" aria-hidden="true">🍮</span><h3>Il Dolce</h3></div>
           <ul>
-            <li>Meringata alle nocciole</li>
+            <li>Panna cotta ai frutti di bosco</li>
           </ul>
         </div>
       </div>
@@ -1105,57 +1008,6 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <p class="eyebrow">Eventi & Appuntamenti Speciali</p>
     <h2 class="section-title">I nostri <em>eventi</em></h2>
-
-    <div class="evento" data-scadenza="2026-12-20">
-      <div class="evento-img">
-        <img src="/images/menu-19-20-dicembre-2026-v2.jpg" alt="Locandina Il nostro Menù – Ristorante La Ginestrella, sabato 19 e domenica 20 dicembre 2026 ore 12:30, 40 euro" loading="lazy" width="800" height="1000">
-      </div>
-      <div class="info">
-        <p class="eyebrow">Sabato e domenica a pranzo</p>
-        <h3>Il nostro <em>Menù</em></h3>
-        <p class="ev-data">Sabato 19 e Domenica 20 Dicembre · ore 12:30</p>
-        <p>Salame di nostra produzione, Coppa Piacentina DOP, pancetta stagionata aromatizzata all'aglio, tartare di Fassona agrumata, lingotto di ceci con stracchino, lardo e crumble alle nocciole, sformatino di porri con crema delicata alle acciughe, formaggio al cartoccio con miele e noci. Risotto ai funghi porcini, chicche rosse al Montebore e tartufo nero. Sorbetto ai frutti di bosco, punta di vitello arrosto con patate al forno, millefoglie chantilly e caffè. Prenotazione consigliata.</p>
-        <p class="prezzo-evento"><strong>40€</strong><span>a persona<br>vini in abbinamento, acqua e caffè compresi</span></p>
-        <div class="cta">
-          <a class="btn btn-wa" href="https://wa.me/393518640002?text=Vorrei%20prenotare%20per%20il%20pranzo%20di%20sabato%2019%20o%20domenica%2020%20dicembre"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Prenota su WhatsApp</a>
-          <a class="btn btn-ghost" href="tel:+39038352150"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg>0383 52150</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="evento" data-scadenza="2026-12-24">
-      <div class="evento-img">
-        <img src="/images/pranzo-vigilia-2026.jpg" alt="Locandina Pranzo della Vigilia, menù di pesce – Ristorante La Ginestrella, giovedì 24 dicembre 2026 ore 12:30, 40 euro" loading="lazy" width="800" height="1000">
-      </div>
-      <div class="info">
-        <p class="eyebrow">Le feste a tavola · menù di pesce</p>
-        <h3>Pranzo della <em>Vigilia</em></h3>
-        <p class="ev-data">Giovedì 24 Dicembre · ore 12:30</p>
-        <p>Carpaccio di tonno agli agrumi con finocchio e pepe rosa, cestino croccante con insalata russa di mare, stoccafisso in insalata. Busiate allo scoglio. Sorbetto al limone. Stoccafisso alla ligure e baccalà pastellato. Panna cotta ai frutti di bosco e meringa. Prenotazione consigliata.</p>
-        <p class="prezzo-evento"><strong>40€</strong><span>a persona<br>vini in abbinamento, acqua e caffè compresi</span></p>
-        <div class="cta">
-          <a class="btn btn-wa" href="https://wa.me/393518640002?text=Vorrei%20prenotare%20per%20il%20Pranzo%20della%20Vigilia%20(24%20dicembre)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Prenota su WhatsApp</a>
-          <a class="btn btn-ghost" href="tel:+39038352150"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg>0383 52150</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="evento" data-scadenza="2026-12-26">
-      <div class="evento-img">
-        <img src="/images/santo-stefano-2026-v2.jpg" alt="Locandina Pranzo di Santo Stefano – Ristorante La Ginestrella, sabato 26 dicembre 2026 ore 12:30, 45 euro" loading="lazy" width="800" height="1200">
-      </div>
-      <div class="info">
-        <p class="eyebrow">Le feste a tavola</p>
-        <h3>Pranzo di <em>Santo Stefano</em></h3>
-        <p class="ev-data">Sabato 26 Dicembre · ore 12:30</p>
-        <p>Salame di nostra produzione, Coppa Piacentina DOP, tartare di Fassona tartufata, cestino croccante con insalata russa, sformatino di funghi porcini con Castelmagno fondente, cotechino con mousse di lenticchie. Risotto alla Bonarda con fonduta al Parmigiano e ravioli del plin al sugo di arrosto. Sorbetto al melograno. Guancia di manzo brasata al Buttafuoco con purè di patate. Meringata alle nocciole. Prenotazione consigliata.</p>
-        <p class="prezzo-evento"><strong>45€</strong><span>a persona<br>vini in abbinamento, acqua e caffè compresi</span></p>
-        <div class="cta">
-          <a class="btn btn-wa" href="https://wa.me/393518640002?text=Vorrei%20prenotare%20per%20il%20Pranzo%20di%20Santo%20Stefano%20(26%20dicembre)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Prenota su WhatsApp</a>
-          <a class="btn btn-ghost" href="tel:+39038352150"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg>0383 52150</a>
-        </div>
-      </div>
-    </div>
 
     <div class="evento" data-scadenza="2026-12-31">
       <div class="evento-img">
@@ -1484,7 +1336,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
         </table>
         <p class="nota-chiusura"><span aria-hidden="true">✦</span> <strong>Sabato sera</strong> aperti solo su prenotazione.</p>
         <div class="nota-chiusura" data-scadenza="2027-01-01">
-          <p><span aria-hidden="true">✦</span> <strong>Feste:</strong> giovedì 24 dicembre <a href="#eventi">Pranzo della Vigilia</a> con menù di pesce; chiusi venerdì 25 dicembre (Natale) e venerdì 1° gennaio. Sabato 26 dicembre siamo aperti con il <a href="#eventi">Pranzo di Santo Stefano</a>, giovedì 31 dicembre con il <a href="#eventi">Cenone di Capodanno</a>.</p>
+          <p><span aria-hidden="true">✦</span> <strong>Feste:</strong> giovedì 31 dicembre <a href="#eventi">Cenone di Capodanno</a>; chiusi venerdì 1° gennaio.</p>
         </div>
         <!-- NOTA CHIUSURA (es. ferie) — copiare, togliere il commento, data-scadenza = ultimo giorno:
         <div class="nota-chiusura" data-scadenza="AAAA-MM-GG">
